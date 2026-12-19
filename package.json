@@ -5,15 +5,6 @@
   "author": "berlysia <berlysia@gmail.com>",
   "main": "index.js",
   "license": "MIT",
-  "lint-staged": {
-    "*.{[jt]s,[jt]sx,[cm][jt]s}": [
-      "oxlint --fix",
-      "oxfmt"
-    ],
-    "*.{json,md}": [
-      "oxfmt"
-    ]
-  },
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -42,8 +33,7 @@
     "clean:dist": "del dist",
     "clean:seed": "node app/seeds/clean.ts",
     "typecheck": "tsc --noEmit",
-    "prepare": "git config --local core.hooksPath .githooks && echo 'githooks installed' || echo 'githooks install failed'",
-    "precommit": "lint-staged"
+    "prepare": "git config --local --unset-all core.hooksPath || exit 0"
   },
   "packageManager": "pnpm@10.34.9",
   "devDependencies": {
@@ -63,7 +53,6 @@
     "del-cli": "7.0.0",
     "esbuild": "0.28.2",
     "feed": "6.0.0",
-    "lint-staged": "16.4.0",
     "mdast-util-mdx-jsx": "3.2.1",
     "npm-run-all2": "8.0.4",
     "oxfmt": "0.81.0",
